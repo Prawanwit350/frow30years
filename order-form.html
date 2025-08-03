@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ฟอร์มสั่งซื้อของที่ระลึก 30 ปี CS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-[#001f4d] to-[#003366] min-h-screen p-6 text-white">
+  <div class="max-w-3xl mx-auto">
+    <div class="bg-white text-[#001f4d] rounded-2xl p-10 shadow-lg mt-8">
+      <h2 class="text-center text-3xl font-bold mb-6">
+        ฟอร์มสั่งซื้อของที่ระลึก 30 ปี วิทยาการคอมพิวเตอร์
+      </h2>
+      <div id="alert-success" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-6" role="alert">
+        ✅ ส่งฟอร์มเรียบร้อยแล้ว ขอบคุณที่สั่งซื้อ!
+      </div>
+      <form id="souvenir-form" enctype="multipart/form-data" class="space-y-6">
+        <div>
+          <label class="block font-semibold mb-2">ชื่อ-นามสกุล:</label>
+          <input type="text" name="fullname" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#003366]" />
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">ที่อยู่:</label>
+          <textarea name="address" rows="3" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-[#003366]"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">เบอร์โทร:</label>
+          <input type="tel" name="phone" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#003366]" />
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">เลือกรายการสินค้า:</label>
+          <select name="product" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 bg-white text-[#001f4d] focus:outline-none focus:ring-2 focus:ring-[#003366]">
+            <option value="" disabled selected>-- เลือกรายการสินค้า --</option>
+            <option value="shirt">เสื้อ</option>
+            <option value="bag">กระเป๋า</option>
+            <option value="mug">แก้ว</option>
+            <option value="hat">หมวก</option>
+            <option value="umbrella">ร่ม</option>
+            <option value="pin">เข็มกลัด</option>
+            <option value="notebook">สมุด</option>
+            <option value="pen">ปากกา</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">รายละเอียดเพิ่มเติมของสินค้า (เช่น สี, ขนาด):</label>
+          <input type="text" name="product_details"
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#003366]" />
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">แนบรูปสลิปการชำระเงิน:</label>
+          <input type="file" name="slip" accept="image/*" id="slip-input" required
+            class="w-full text-[#001f4d] rounded-md" />
+          <img id="slip-preview" alt="ตัวอย่างรูปสลิป" class="mt-3 rounded-lg border-2 border-[#001f4d] max-h-72 hidden" />
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">วันที่สั่งซื้อ:</label>
+          <input type="date" name="purchase_date" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#003366]" />
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">วิธีรับสินค้า:</label>
+          <select name="delivery" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 bg-white text-[#001f4d] focus:outline-none focus:ring-2 focus:ring-[#003366]">
+            <option value="pickup">รับด้วยตัวเอง</option>
+            <option value="delivery">จัดส่งถึงบ้าน</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-2">ช่องทางชำระเงิน:</label>
+          <select name="payment" required
+            class="w-full border-2 border-[#001f4d] rounded-lg px-4 py-2 bg-white text-[#001f4d] focus:outline-none focus:ring-2 focus:ring-[#003366]">
+            <option value="bank">โอนผ่านธนาคาร</option>
+            <option value="qr">QR Code</option>
+            <option value="promptpay">PromptPay</option>
+          </select>
+        </div>
+
+        <div class="text-center">
+          <button type="submit"
+            class="bg-[#001f4d] hover:bg-[#003366] text-white font-bold px-8 py-3 rounded-xl transition-colors duration-300">
+            ส่งข้อมูล
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const slipInput = document.getElementById("slip-input");
+    const slipPreview = document.getElementById("slip-preview");
+    slipInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          slipPreview.src = e.target.result;
+          slipPreview.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    const form = document.getElementById("souvenir-form");
+    const alertBox = document.getElementById("alert-success");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      alertBox.classList.remove("hidden");
+      form.reset();
+      slipPreview.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
